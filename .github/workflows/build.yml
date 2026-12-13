@@ -19,7 +19,11 @@ jobs:
         uses: microsoft/setup-msbuild@v2
 
       - name: Build Cobalt Release x64
-        run: msbuild colbalt.sln /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
+        shell: pwsh
+        run: |
+          $proj = Get-ChildItem -Recurse -Include *.sln,*.vcxproj | Select-Object -First 1
+          Write-Host "Found project file: $($proj.FullName)"
+          msbuild $proj.FullName /p:Configuration=Release /p:Platform=x64 /p:PlatformToolset=v143
 
       - name: Upload Cobalt.dll
         uses: actions/upload-artifact@v4
